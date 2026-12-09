@@ -1,5 +1,3 @@
-const SHEET_ID = "1l1JdsIleqocV2pNGlSSxGbl7-PzU9QeGh52N9tEQScc"; // shop sheet
-const SHEET_GID = "0";
 const OG_IMAGE_WIDTH = 600;
 const SHEET_TIMEZONE_OFFSET = -3;
 
@@ -44,7 +42,7 @@ function getGoogleDriveImagesPreviews(imageUrls, width = OG_IMAGE_WIDTH) {
  * @param {number} gid - The grid ID of the specific sheet within the Google Sheet.
  * @returns {Promise<Object[]>} A promise that resolves to an array of eventData objects.
  */
-async function getGoogleSheetData(id = SHEET_ID, gid = SHEET_GID) {
+async function getGoogleSheetData(id, gid) {
   const data = await getSheetData(id, gid);
   return data.map((product) => {
     if (product.images) {
