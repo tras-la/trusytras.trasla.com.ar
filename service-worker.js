@@ -3,7 +3,7 @@ const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/hero.jpg",
+  "/hero.webp",
   "/shopping-bag.svg",
   "/utils/sheets.js",
   "/icons/icon-192.png",
@@ -11,15 +11,24 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
-    )).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -44,7 +53,11 @@ async function networkFirst(request, fallback) {
     }
     return response;
   } catch {
-    return (await caches.match(request)) || (fallback && await caches.match(fallback)) || Response.error();
+    return (
+      (await caches.match(request)) ||
+      (fallback && (await caches.match(fallback))) ||
+      Response.error()
+    );
   }
 }
 
@@ -55,7 +68,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request, "/index.html"));
-  } else if (request.destination === "image" || url.origin === self.location.origin) {
+  } else if (
+    request.destination === "image" ||
+    url.origin === self.location.origin
+  ) {
     event.respondWith(cacheFirst(request));
   }
 });
