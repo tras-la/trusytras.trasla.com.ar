@@ -207,16 +207,16 @@
     <script type="module">
       import { getGoogleSheetData } from "/utils/sheets.js";
 
-      const SHEET_ID = "19bb7iz5XcJv8VyaGQjQgWQPn6INEES8ScOiTmDZ6QZ0";
-      const SHEET_GID = "0";
-      const SHEET_CONFIG_GID = "1740569694";
-      const CART_STORAGE_KEY = "lacosechaCartItems";
-      const CUSTOMER_STORAGE_KEY = "lacosechaCheckout";
-      const CATALOG_STORAGE_KEY = "lacosechaCatalog";
+      const SHEET_ID = "1dNDluhUGUyKhhjR307BVSllNBWpPnZWYYnB_A2jhYrE";
+      const SHEET_GID = "0";  // Catálogo web
+      const SHEET_CONFIG_GID = "1740569694";  // Whatsapp y mensaje
+      const CART_STORAGE_KEY = "CartItems";
+      const CUSTOMER_STORAGE_KEY = "Checkout";
+      const CATALOG_STORAGE_KEY = "Catalog";
       const VOLUNTARY_SUBDOMAIN = "voluntarios";
       const IS_VOLUNTARY_PAGE = location.hostname.startsWith(VOLUNTARY_SUBDOMAIN);
       let whatsappNumber = "";
-      const ORDER_REQUEST_API_ENDPOINT = "https://script.google.com/macros/s/AKfycbx5pd4tzA8EdoIPDi8vflOAPauripR8TCCxiJy5Far8GXNdC816j3n1L4VFPtoqPKdQ/exec" + `?endpoint=createPurchaseOrderProposal`;
+      const ORDER_REQUEST_API_ENDPOINT = "https://script.google.com/macros/s/AKfycbx8lcjBg6ETolGH7LvmWo7BgSmT6L-kUouabSrUOAHiK3W4_5iBPNk7V0IXYqig0ITjJQ/exec" + `?endpoint=createPurchaseOrderProposal`;
       // Change only this map if the spreadsheet column names change.
       const SHEET_COLUMN_TO_FIELD = Object.freeze({
         ID: "id",
