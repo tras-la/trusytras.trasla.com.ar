@@ -105,8 +105,8 @@
     .site-footer img {
       display: block;
       height: auto;
-      max-width: min(14rem, 55vw);
-      width: 100%;
+      max-width: 400px;
+      width: 80%;
     }
 
     .categories {
@@ -815,7 +815,7 @@
         "",
         `*Total: $ ${total.toLocaleString("es-AR", { maximumFractionDigits: 0 })}*`,
         "",
-        "En 1 o 2 días habiles te contactaremos para acordar pago y entrega. ",
+        "En 1 o 2 días habiles te contactaremos para acordar pago y entrega.",
         "De requerir envío postal indicanos por favor el destino para presupuestarlo.",
       ].join("\n");
       return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -956,7 +956,9 @@
       try {
         const [config] = await getGoogleSheetData(SHEET_ID, SHEET_CONFIG_GID);
         whatsappNumber = String(config?.WhatsApp || "").trim();
-        announcement.textContent = String(config?.Anuncio || "").trim();
+        if (announcement) {
+          announcement.textContent = String(config?.Anuncio || "").trim();
+        }
         hasConfig = Boolean(whatsappNumber);
         updateCart();
       } catch (error) {
